@@ -79,10 +79,13 @@ export function ChangeStockModal({product,close,loadProducts,showToast}:ChangeSt
         const amount = Number(formData.newStock);
 
         try {
+            const token = localStorage.getItem('token');
             await patchObject(
-                `/products/${product.id}`,
+                `http://localhost:3002/api/products/${product.id}`,
                 {
                     stock: oldStock - amount,
+                },{
+                    headers: { Authorization: `Bearer ${token}` }
                 }
             );
             await addLog({
