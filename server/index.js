@@ -143,6 +143,31 @@ app.get('/api/users', authMiddleware, (req, res) => {
   }))
   res.json(safeUsers);
 });
+app.post('/api/users', authMiddleware, (req, res) => {
+  const { username, password, email, role, status } = req.body;
+  if (!username || !password || !email || !role || !status) {
+    return res.status(400).json({ message: '用户名、密码、邮箱、角色和状态不能为空' });
+  }
+  if (users.find((u) => u.username === username)) {
+    return res.status(400).json({ message: '用户名已存在' });
+  }
+  const newUser = {
+    id: Date.now().toString(),
+    username,
+    password,
+    email,
+    role,
+    status,
+  };
+  db.users.push(newUser);
+  users.push({ ...newUser, passwordHash: bcrypt.hashSync(password, 10) });
+  fs.writeFileSync(
+    path.join(__dirname, '..', 'db.json'),
+    JSON.stringify(db, null, 2),
+    'utf-8'
+  );
+  res.status(201).json({ id: newUser.id, username, email, role, status });
+});
 
 
 //读取logs

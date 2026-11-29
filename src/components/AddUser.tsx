@@ -82,7 +82,10 @@ export function AddUser({
             status : "正常"
         };
         try {
-            await postObject("/users",user);
+            const token = localStorage.getItem('token');
+            await postObject("http://localhost:3002/api/users",user,{
+                headers: { Authorization: `Bearer ${token}` }
+            });
             await addLog({
                 action: "新增用户",
                 target: formData.newUserName,
