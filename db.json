@@ -818,6 +818,90 @@
       "stock": 1,
       "keywords": [],
       "id": "v8fmdYVi64g"
+    },
+    {
+      "id": "1795609826836",
+      "name": "11111",
+      "priceCents": 111111100,
+      "image": "images/products/women-striped-beach-dress.jpg",
+      "rating": {
+        "stars": 0,
+        "count": 0
+      },
+      "stock": 1111,
+      "keywords": []
+    },
+    {
+      "id": "1795660563314",
+      "name": "11",
+      "priceCents": 1100,
+      "image": "images/products/women-striped-beach-dress.jpg",
+      "rating": {
+        "stars": 0,
+        "count": 0
+      },
+      "stock": 11,
+      "keywords": []
+    },
+    {
+      "id": "1795935248730",
+      "name": "a",
+      "priceCents": 100,
+      "image": "images/products/women-striped-beach-dress.jpg",
+      "rating": {
+        "stars": 0,
+        "count": 0
+      },
+      "stock": 1,
+      "keywords": []
+    },
+    {
+      "id": "1795935249541",
+      "name": "a",
+      "priceCents": 100,
+      "image": "images/products/women-striped-beach-dress.jpg",
+      "rating": {
+        "stars": 0,
+        "count": 0
+      },
+      "stock": 1,
+      "keywords": []
+    },
+    {
+      "id": "1795935250271",
+      "name": "a",
+      "priceCents": 100,
+      "image": "images/products/women-striped-beach-dress.jpg",
+      "rating": {
+        "stars": 0,
+        "count": 0
+      },
+      "stock": 1,
+      "keywords": []
+    },
+    {
+      "id": "1795935250453",
+      "name": "a",
+      "priceCents": 100,
+      "image": "images/products/women-striped-beach-dress.jpg",
+      "rating": {
+        "stars": 0,
+        "count": 0
+      },
+      "stock": 1,
+      "keywords": []
+    },
+    {
+      "id": "1795935250629",
+      "name": "a",
+      "priceCents": 100,
+      "image": "images/products/women-striped-beach-dress.jpg",
+      "rating": {
+        "stars": 0,
+        "count": 0
+      },
+      "stock": 1,
+      "keywords": []
     }
   ],
   "users": [
@@ -2192,6 +2276,54 @@
       "detail": "管理员登录后台",
       "createdAt": "2026-11-16T05:22:12.127Z",
       "id": "OiVwRrOVVOI"
+    },
+    {
+      "operator": "admin",
+      "action": "登录系统",
+      "target": "-",
+      "detail": "管理员登录后台",
+      "createdAt": "2026-11-25T09:54:10.155Z",
+      "id": "UIKXmVwfoLE"
+    },
+    {
+      "operator": "admin",
+      "action": "登录系统",
+      "target": "-",
+      "detail": "管理员登录后台",
+      "createdAt": "2026-11-25T11:53:28.107Z",
+      "id": "IfUbNO2kEXo"
+    },
+    {
+      "operator": "admin",
+      "action": "新增商品",
+      "target": "11111",
+      "detail": "新增商品，价格$1111111.00，库存1111",
+      "createdAt": "2026-11-25T12:30:26.838Z",
+      "id": "ccQQc6983r0"
+    },
+    {
+      "operator": "admin",
+      "action": "新增商品",
+      "target": "11",
+      "detail": "新增商品，价格$11.00，库存11",
+      "createdAt": "2026-11-26T02:36:03.316Z",
+      "id": "0wHOA2wtlIs"
+    },
+    {
+      "operator": "admin",
+      "action": "登录系统",
+      "target": "-",
+      "detail": "管理员登录后台",
+      "createdAt": "2026-11-26T06:24:20.226Z",
+      "id": "ZQNywS9z_Nk"
+    },
+    {
+      "operator": "admin",
+      "action": "登录系统",
+      "target": "-",
+      "detail": "管理员登录后台",
+      "createdAt": "2026-11-26T06:30:16.093Z",
+      "id": "neyzrHuAP98"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
