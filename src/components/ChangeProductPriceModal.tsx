@@ -43,8 +43,11 @@ export function ChangeProductPriceModal({product,close,loadProducts,showToast}:C
 
     
         try {
-            await patchObject(`/products/${product.id}`,{
+            const token = localStorage.getItem("token");
+            await patchObject(`http://localhost:3002/api/products/${product.id}`,{
                 priceCents: Math.round(Number(formData.newPrice)*100)
+            },{
+                headers: { Authorization: `Bearer ${token}` }
             });
             await addLog({
                 action: "修改价格",

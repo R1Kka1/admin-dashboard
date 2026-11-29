@@ -93,7 +93,21 @@ app.post('/api/products', authMiddleware, (req, res) => {
   );
   res.status(201).json(newProduct);
 });
+app.patch('/api/products:id', authMiddleware, (req, res) => {
+  const id = req.params.id;
 
+  const product = db.products.find((p) => p.id === id);
+  if (!product) {
+    return res.status(404).json({ message: '商品不存在' });
+  }
+  Object.assign(product, req.body);
+  fs.writeFileSync(
+    path.join(__dirname, '..', 'db.json'),
+    JSON.stringify(db, null, 2),
+    'utf-8'
+  );
+  res.json(product);
+});
 
 
 //读取orders

@@ -61,8 +61,8 @@ export function postObject<T>(url: string, object: T, config?: { headers: { Auth
     return request.post<T>(url, object,config);
 }
 
-export function patchObject<T>(url: string, object: T) {
-    return request.patch<T>(url, object);
+export function patchObject<T>(url: string, object: T, config?: { headers: { Authorization: string } }) {
+    return request.patch<T>(url, object,config);
 }
 
 export function putObject<T>(url: string, object: T) {
