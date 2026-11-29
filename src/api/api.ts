@@ -53,8 +53,8 @@ export function getList<T>(url: string, config ?: {headers: { Authorization: str
     return request.get<T>(url,config);
 }
 
-export function delObject<T>(url: string) {
-    return request.delete<T>(url);
+export function delObject<T>(url: string, config?: { headers: { Authorization: string }} ) {
+    return request.delete<T>(url,config);
 }
 
 export function postObject<T>(url: string, object: T, config?: { headers: { Authorization: string } }) {

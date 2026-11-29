@@ -17,7 +17,11 @@ export function DelProductPop ({product,close,loadProducts,setSelectProduct,show
 
     async function handleDelete(){
         try{
-            await delObject(`/products/${product.id}`);
+            const token = localStorage.getItem('token');
+
+            await delObject(`http://localhost:3002/api/products/${product.id}`,{
+                headers: { Authorization: `Bearer ${token}` }
+            });
             await addLog({
                 action: "删除商品",
                 target: product.name,

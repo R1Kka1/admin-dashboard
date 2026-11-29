@@ -890,18 +890,6 @@
       },
       "stock": 1,
       "keywords": []
-    },
-    {
-      "id": "1795935250629",
-      "name": "a",
-      "priceCents": 100,
-      "image": "images/products/women-striped-beach-dress.jpg",
-      "rating": {
-        "stars": 0,
-        "count": 0
-      },
-      "stock": 1,
-      "keywords": []
     }
   ],
   "users": [
@@ -2324,14 +2312,6 @@
       "detail": "管理员登录后台",
       "createdAt": "2026-11-26T06:30:16.093Z",
       "id": "neyzrHuAP98"
-    },
-    {
-      "operator": "admin",
-      "action": "修改库存",
-      "target": "Intermediate Size Basketball",
-      "detail": "库存：34 -> 库存：33",
-      "createdAt": "2026-11-29T08:06:43.922Z",
-      "id": "ulGPUlbfSVs"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
