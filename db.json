@@ -972,6 +972,14 @@
       "email": "1111111111",
       "role": "普通用户",
       "status": "正常"
+    },
+    {
+      "id": "1795940415201",
+      "username": "testuser1",
+      "password": "654321",
+      "email": "test-new@example.com",
+      "role": "???",
+      "status": "??"
     }
   ],
   "salesData": [

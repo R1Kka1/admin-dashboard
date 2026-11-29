@@ -9,7 +9,7 @@ export function useLogs() {
     const loadLogs = async () => {
         try {
             const token = localStorage.getItem('token');
-            const response = await getList<Log[]>("http://localhost:3002/api/orders",{
+            const response = await getList<Log[]>("http://localhost:3002/api/logs",{
                 headers: {Authorization: `Bearer ${token}` }
             });
             setLogs(response.data);
