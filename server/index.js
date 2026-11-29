@@ -143,6 +143,7 @@ app.get('/api/users', authMiddleware, (req, res) => {
   }))
   res.json(safeUsers);
 });
+//新增user
 app.post('/api/users', authMiddleware, (req, res) => {
   const { username, password, email, role, status } = req.body;
   if (!username || !password || !email || !role || !status) {
@@ -167,6 +168,31 @@ app.post('/api/users', authMiddleware, (req, res) => {
     'utf-8'
   );
   res.status(201).json({ id: newUser.id, username, email, role, status });
+});
+app.put('/api/users/:id', authMiddleware, (req, res) => {
+  const id = req.params.id;
+  const user = db.users.find((u) => u.id === id);
+  if (!user) {
+    return res.status(404).json({ message: '用户不存在' });
+  }
+  const { password, ...rest } = req.body;
+  Object.assign(user, rest);
+  if (password) {
+    user.password = password;
+  }
+  const memUser = users.find((u) => u.id === id);
+  if (memUser) {
+    Object.assign(memUser, rest);
+    if (password) {
+      memUser.passwordHash = bcrypt.hashSync(password, 10);
+    }
+  }
+  fs.writeFileSync(
+    path.join(__dirname, '..', 'db.json'),
+    JSON.stringify(db, null, 2),
+    'utf-8'
+  );
+  res.json({ id: user.id, username: user.username, email: user.email, role: user.role, status: user.status });
 });
 
 

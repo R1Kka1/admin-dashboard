@@ -60,10 +60,13 @@ export function ChangeUsersModal({
             status : formData.changeUserStatus
         };
         try{
+            const token = localStorage.getItem('token');
             await putObject(
-                `/users/${user.id}`,
+                `http://localhost:3002/api/users/${user.id}`,
                 updateUser
-            );
+            ),{
+                headers: { Authorization: `Bearer ${token}` }
+            };
             await addLog({
                 action: "修改用户",
                 target: user.username,
