@@ -253,7 +253,28 @@ app.delete('/api/users/:id', authMiddleware, (req, res) => {
 app.get('/api/logs', authMiddleware, (req, res) => {
   res.json(db.logs);
 });
-
+//新增log
+app.post('/api/logs', authMiddleware, (req, res) => {
+  const { operator, action, target, detail, createdAt } = req.body;
+  if (!action || !target) {
+    return res.status(400).json({ message: '操作和目标不能为空' });
+  }
+  const newLog = {
+    id: Date.now().toString(),
+    operator: operator || req.user.username,
+    action,
+    target,
+    detail: detail || '',
+    createdAt: createdAt || new Date().toISOString(),
+  };
+  db.logs.push(newLog);
+  fs.writeFileSync(
+    path.join(__dirname, '..', 'db.json'),
+    JSON.stringify(db, null, 2),
+    'utf-8'
+  );
+  res.status(201).json(newLog);
+});
 
 app.listen(3002, () => {
   console.log('server on 3002');
