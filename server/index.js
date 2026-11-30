@@ -131,6 +131,39 @@ app.delete('/api/products/:id', authMiddleware, (req, res) => {
 app.get('/api/orders', authMiddleware, (req, res) => {
   res.json(db.orders);
 });
+//删除order
+app.delete('/api/orders/:id', authMiddleware, (req, res) => {
+  const id = req.params.id;
+
+  const index = db.orders.findIndex((o) => o.id === id);
+  if (index === -1) {
+    return res.status(404).json({ message: '订单不存在' });
+  }
+  db.orders.splice(index, 1)
+  
+  fs.writeFileSync(
+    path.join(__dirname, '..', 'db.json'),
+    JSON.stringify(db, null, 2),
+    'utf-8'
+  );
+  res.json({ message: '删除成功' });
+});
+//修改 order
+app.patch('/api/orders/:id', authMiddleware, (req, res) => {
+  const id = req.params.id;
+
+  const order = db.orders.find((o) => o.id === id);
+  if (!order) {
+    return res.status(404).json({ message: '订单不存在' });
+  }
+  Object.assign(order, req.body);
+  fs.writeFileSync(
+    path.join(__dirname, '..', 'db.json'),
+    JSON.stringify(db, null, 2),
+    'utf-8'
+  );
+  res.json(order);
+});
 
 //读取users
 app.get('/api/users', authMiddleware, (req, res) => {

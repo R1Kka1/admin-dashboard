@@ -28,7 +28,10 @@ export function OrderDetailModal({ close, selectOrder, loadOrders, setSelectOrde
     ].includes(user.role);
     async function loadProducts() {
         try {
-            const response = await getList<Product[]>("/products")
+            const token = localStorage.getItem('token');
+            const response = await getList<Product[]>("http://localhost:3002/api/products",{
+                headers: { Authorization: `Bearer ${token}` }
+            })
             setProducts(response.data);
 
         } catch (error) {
@@ -44,9 +47,12 @@ export function OrderDetailModal({ close, selectOrder, loadOrders, setSelectOrde
 
     async function handleOrderStatus() {
         try {
-            await patchObject(`/orders/${selectOrder.id}`,
+            const token = localStorage.getItem('token');
+            await patchObject(`http://localhost:3002/api/orders/${selectOrder.id}`,
                 {
                     status: newStatus
+                },{
+                    headers: { Authorization: `Bearer ${token}` }
                 }
             )
             setSelectOrder({
@@ -71,7 +77,10 @@ export function OrderDetailModal({ close, selectOrder, loadOrders, setSelectOrde
 
     async function handleOrderDelete() {
         try {
-            await delObject(`/orders/${selectOrder.id}`)
+            const token = localStorage.getItem('token');
+            await delObject(`http://localhost:3002/api/orders/${selectOrder.id}`,{
+                headers: { Authorization: `Bearer ${token}` }
+            })
             await addLog({
                 action: "删除订单",
                 target: selectOrder.id,
