@@ -21,7 +21,7 @@ export function DelUserPop ({
     async function handleDelete(){
         try{
             const token = localStorage.getItem('token');
-            await delObject(`http://localhost:3002/api//users/${user.id}`,{
+            await delObject(`http://localhost:3002/api/users/${user.id}`,{
                 headers: { Authorization: `Bearer ${token}` }
             });
             await addLog({

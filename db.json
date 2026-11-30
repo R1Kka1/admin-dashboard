@@ -86,7 +86,7 @@
         "stars": 4.5,
         "count": 317
       },
-      "priceCents": 2400,
+      "priceCents": 100,
       "stock": 6,
       "keywords": [
         "sweaters",
@@ -820,18 +820,6 @@
       "id": "v8fmdYVi64g"
     },
     {
-      "id": "1795609826836",
-      "name": "11111",
-      "priceCents": 111111100,
-      "image": "images/products/women-striped-beach-dress.jpg",
-      "rating": {
-        "stars": 0,
-        "count": 0
-      },
-      "stock": 1111,
-      "keywords": []
-    },
-    {
       "id": "1795660563314",
       "name": "11",
       "priceCents": 1100,
@@ -964,22 +952,6 @@
       "email": "11111111111111",
       "role": "普通用户",
       "status": "正常"
-    },
-    {
-      "id": "Q7QYFHxFVn4",
-      "username": "11111111",
-      "password": "11111111",
-      "email": "1111111111",
-      "role": "普通用户",
-      "status": "正常"
-    },
-    {
-      "id": "1795940415201",
-      "username": "testuser1",
-      "password": "654321",
-      "email": "test-new@example.com",
-      "role": "???",
-      "status": "??"
     }
   ],
   "salesData": [
@@ -1051,7 +1023,7 @@
       "id": "b6b6c212-d30e-4d4a-805d-90b52ce6b37d",
       "orderTimeMs": 1718013600000,
       "totalCostCents": 4190,
-      "status": "待发货",
+      "status": "???",
       "products": [
         {
           "productId": "15b6fc6f-327a-4ec4-896f-486349e85a3d",
@@ -1085,7 +1057,7 @@
       "createdAt": "2026-08-02T13:40:10.000Z",
       "updatedAt": "2026-08-02T13:40:10.000Z",
       "orderTimeMs": 1785668410000,
-      "status": "已取消",
+      "status": "待付款",
       "totalCostCents": 28999,
       "products": [
         {
@@ -1173,45 +1145,6 @@
         },
         {
           "productId": "a82c6bac-3067-4e68-a5ba-d827ac0be010",
-          "quantity": 1
-        }
-      ]
-    },
-    {
-      "id": "ORD20260802007",
-      "userId": "2",
-      "createdAt": "2026-08-02T14:50:00",
-      "status": "待发货",
-      "totalCostCents": 3499,
-      "products": [
-        {
-          "productId": "8c9c52b5-5a19-4bcb-a5d1-158a74287c53",
-          "quantity": 1
-        }
-      ]
-    },
-    {
-      "id": "ORD20260801008",
-      "userId": "3",
-      "createdAt": "2026-08-01T08:45:00",
-      "status": "已完成",
-      "totalCostCents": 10747,
-      "products": [
-        {
-          "productId": "77a845b1-16ed-4eac-bdf9-5b591882113d",
-          "quantity": 1
-        }
-      ]
-    },
-    {
-      "id": "ORD20260731009",
-      "userId": "4",
-      "createdAt": "2026-07-31T19:20:00",
-      "status": "待发货",
-      "totalCostCents": 1899,
-      "products": [
-        {
-          "productId": "54e0eccd-8f36-462b-b68a-8182611d9add",
           "quantity": 1
         }
       ]
@@ -2320,6 +2253,78 @@
       "detail": "管理员登录后台",
       "createdAt": "2026-11-26T06:30:16.093Z",
       "id": "neyzrHuAP98"
+    },
+    {
+      "id": "1796017319446",
+      "operator": "admin",
+      "action": "????",
+      "target": "????",
+      "detail": "???????",
+      "createdAt": "2026-11-30T13:00:00.000Z"
+    },
+    {
+      "id": "1796017459638",
+      "operator": "admin",
+      "action": "登录系统",
+      "target": "-",
+      "detail": "管理员登录后台",
+      "createdAt": "2026-11-30T05:44:19.637Z"
+    },
+    {
+      "id": "1796017477550",
+      "operator": "admin",
+      "action": "修改订单",
+      "target": "order-10002",
+      "detail": "订单状态从 已取消 修改为 待付款",
+      "createdAt": "2026-11-30T05:44:37.549Z"
+    },
+    {
+      "id": "1796017480773",
+      "operator": "admin",
+      "action": "修改订单",
+      "target": "ORD20260801008",
+      "detail": "订单状态从 已完成 修改为 待付款",
+      "createdAt": "2026-11-30T05:44:40.773Z"
+    },
+    {
+      "id": "1796017482690",
+      "operator": "admin",
+      "action": "删除订单",
+      "target": "ORD20260801008",
+      "detail": "删除了订单",
+      "createdAt": "2026-11-30T05:44:42.688Z"
+    },
+    {
+      "id": "1796017484745",
+      "operator": "admin",
+      "action": "删除订单",
+      "target": "ORD20260802007",
+      "detail": "删除了订单",
+      "createdAt": "2026-11-30T05:44:44.745Z"
+    },
+    {
+      "id": "1796017490932",
+      "operator": "admin",
+      "action": "修改价格",
+      "target": "Cotton Oversized Sweater - Gray",
+      "detail": "$24.00 -> $1.00",
+      "createdAt": "2026-11-30T05:44:50.931Z"
+    },
+    {
+      "id": "1796017496831",
+      "operator": "admin",
+      "action": "删除商品",
+      "target": "11111",
+      "detail": "删除商品",
+      "createdAt": "2026-11-30T05:44:56.830Z"
+    },
+    {
+      "id": "1796017532429",
+      "operator": "admin",
+      "action": "删除用户",
+      "target": "11111111",
+      "detail": "删除普通用户账号",
+      "createdAt": "2026-11-30T05:45:32.428Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
