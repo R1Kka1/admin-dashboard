@@ -194,6 +194,26 @@ app.put('/api/users/:id', authMiddleware, (req, res) => {
   );
   res.json({ id: user.id, username: user.username, email: user.email, role: user.role, status: user.status });
 });
+//删除user
+app.delete('/api/users/:id', authMiddleware, (req, res) => {
+  const id = req.params.id;
+
+  const index = db.users.findIndex((u) => u.id === id);
+  if (index === -1) {
+    return res.status(404).json({ message: '用户不存在' });
+  }
+  db.users.splice(index, 1);
+  const memIndex = users.findIndex((u) => u.id === id);
+  if (memIndex !== -1) {
+    users.splice(memIndex, 1);
+  };
+  fs.writeFileSync(
+    path.join(__dirname, '..', 'db.json'),
+    JSON.stringify(db, null, 2),
+    'utf-8'
+  );
+  res.json({ message: '删除成功' });
+});
 
 
 //读取logs

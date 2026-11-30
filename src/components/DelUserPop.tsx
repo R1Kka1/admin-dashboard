@@ -20,7 +20,10 @@ export function DelUserPop ({
     showToast}:DelUsersModalProps) {
     async function handleDelete(){
         try{
-            await delObject(`/users/${user.id}`);
+            const token = localStorage.getItem('token');
+            await delObject(`http://localhost:3002/api//users/${user.id}`,{
+                headers: { Authorization: `Bearer ${token}` }
+            });
             await addLog({
                 action: "删除用户",
                 target: user.username,
